@@ -1,4 +1,4 @@
-const CACHE = 'wally-crypto-v5-2';
+const CACHE = 'wally-crypto-v5-3';
 const FILES = [
   './',
   './index.html',
