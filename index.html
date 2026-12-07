@@ -1,37 +1,687 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wally Crypto Live 5.0</title><meta name="theme-color" content="#101317"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wally Crypto"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101317;color:#e8edf2;font:15px Arial,sans-serif}main{max-width:850px;margin:auto;padding:18px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:24px;margin:0}h2{font-size:16px;margin:20px 0 8px;color:#aebdca}small,#status{color:#aebdca}button{background:#25313e;color:#fff;border:1px solid #405163;border-radius:5px;padding:8px 12px;cursor:pointer}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:#171c23}td,th{padding:7px 10px;border-bottom:1px solid #29313a;text-align:right}td:nth-child(2),th:nth-child(2){text-align:left}td:first-child,th:first-child{text-align:left;width:45px;color:#9ba8b5}th{font-size:12px;color:#aebdca}b{font-weight:600}.up{color:#4ade80}.down{color:#fb7185}.symbol{color:#9ba8b5;font-size:12px;margin-left:8px}footer{margin-top:14px;font-size:12px;color:#9ba8b5}a{color:#9ba8b5}#status{font-size:12px;margin-top:10px}@media(max-width:500px){main{padding:10px}td,th{padding:7px 5px}.symbol{display:block;margin:2px 0 0}}
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Wally Crypto Live</title>
+  <meta name="description" content="Piyasa değerine göre ilk 30 kripto para (stablecoin hariç) ve Benim Coinlerim için canlı fiyat takibi.">
+  <meta name="theme-color" content="#101317">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wally Crypto">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background: #101317;
+      color: #e8edf2;
+      font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    main { max-width: 850px; margin: auto; padding: 18px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    h1 { font-size: 24px; margin: 0; letter-spacing: 0.3px; }
+    h2 { font-size: 15px; margin: 20px 0 8px; color: #aebdca; font-weight: 600; }
+    small, #status { color: #aebdca; }
+    button {
+      background: #25313e;
+      color: #fff;
+      border: 1px solid #405163;
+      border-radius: 6px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: default; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      background: #171c23;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    td, th { padding: 8px 10px; border-bottom: 1px solid #29313a; text-align: right; }
+    td:nth-child(2), th:nth-child(2) { text-align: left; }
+    td:first-child, th:first-child { text-align: left; width: 45px; color: #9ba8b5; }
+    th { font-size: 12px; color: #aebdca; font-weight: 600; }
+    tbody tr:last-child td { border-bottom: none; }
+    .up { color: #4ade80; }
+    .down { color: #fb7185; }
+    .symbol { color: #9ba8b5; font-size: 12px; margin-left: 8px; }
+    #liveStatus { font-size: 13px; margin-top: 12px; }
+    #status { font-size: 12px; margin-top: 8px; }
+    footer { margin-top: 16px; font-size: 12px; color: #9ba8b5; line-height: 1.5; }
+    a { color: #9ba8b5; }
+    @media (max-width: 500px) {
+      h1 { font-size: 21px; }
+      main { padding: 10px; }
+      table { table-layout: fixed; font-size: 14px; }
+      td:first-child, th:first-child { width: 32px; }
+      td:nth-child(2), th:nth-child(2) { width: 37%; overflow-wrap: anywhere; }
+      td:nth-child(3), th:nth-child(3) { width: 33%; font-size: 13px; }
+      td:nth-child(4), th:nth-child(4) { width: auto; }
+      td, th { padding: 9px 4px; }
+      th { font-size: 10px; }
+      .symbol { display: block; margin: 2px 0 0; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>WALLY <span style="color:#4ade80">CRYPTO LIVE</span></h1>
+        <small>USD / USDT · v5.1</small>
+      </div>
+      <button id="refresh" type="button">↻ Yenile</button>
+    </header>
+    <div id="liveStatus" role="status">Canlı bağlantı hazırlanıyor…</div>
+    <div id="status" role="status">Fiyatlar alınıyor…</div>
 
-body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}button{min-height:44px} @media(max-width:500px){h1{font-size:21px}main{padding:10px}table{table-layout:fixed;font-size:14px}td:first-child,th:first-child{width:29px}td:nth-child(2),th:nth-child(2){width:37%;overflow-wrap:anywhere}td:nth-child(3),th:nth-child(3){width:33%}td:nth-child(4),th:nth-child(4){width:auto}td,th{padding:9px 4px}th{font-size:10px}.symbol{font-size:11px}td:nth-child(3){font-size:13px}footer{line-height:1.5}}
-</style></head><body><main><header><div><h1>WALLY <span style="color:#4ade80">CRYPTO LIVE</span></h1><small>USD / USDT · v5.0</small></div><button id="refresh">↻ Yenile</button></header><div id="liveStatus" role="status" style="font-size:13px;margin-top:12px">Canlı bağlantı hazırlanıyor…</div><div id="status" role="status">Fiyatlar alınıyor…</div><h2>★ Benim coinlerim</h2><table><thead><tr><th>#</th><th>Coin</th><th>CANLI FİYAT</th><th>24 saat</th></tr></thead><tbody id="mine"></tbody></table><h2>İlk 30 · Stablecoin hariç · Piyasa değerine göre</h2><table><thead><tr><th>#</th><th>Coin</th><th>CANLI FİYAT</th><th>24 saat</th></tr></thead><tbody id="top"></tbody></table><footer>Kaynak: <a id="source" href="https://coinpaprika.com/" target="_blank" rel="noopener">Powered by CoinPaprika</a> / <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> · Canlı fiyat: <a href="https://www.binance.com/" target="_blank" rel="noopener">Binance Spot</a> (USDT, USD ile aynı değildir). * = son piyasa fiyatı (USD), canlı değil; işaretsiz fiyat = Binance canlı (USDT). — = veri yok. # = genel piyasa sırası. · Grafik, reklam ve harici kütüphane yok. Sağlayıcı fiyatları gecikmeli güncelleyebilir.</footer></main><script>
-'use strict';
-const fav=[{id:'worldcoin-wld',symbol:'WLD',name:'Worldcoin',match:/worldcoin|world network|^world$/i},{id:'arkham',symbol:'ARKM',name:'Arkham',match:/arkham/i},{id:'avalanche-2',symbol:'AVAX',name:'Avalanche',match:/avalanche/i},{id:'sui',symbol:'SUI',name:'Sui',match:/^sui$/i}];
-// Filter stablecoins before taking the first 30; do not exclude merely because the price is near $1.
-const stableSymbols=new Set('USDT USDC USD1 USD2 USDS USDG USDE USDD USD0 USDCV USDQ USDZ DAI USDP PYUSD TUSD FDUSD BUSD USDTB USDB USDX USDSC USDC.E USDT.E USDCET USDT0 GUSD LUSD LUSD2 FRAX FRXUSD SUSD CRVUSD GHO MIM DOLA USR RUSD RLUSD USDF USDY UST USTC EURC EURS EURT EURA EURR EURI EURe EURCV EURQ EUROC EURX GBPT GBPC XSGD XIDR BRZ BRLA CADC AUDD AUDT NZDS TRYB VCHF VEUR ZUSD JPYC JPYZ JPYT CUSD CEUR CREAL CGBP BOLD AUSD USDA USDAI USN USDO USDU USDM USDH USDSO USDR USDL USDZ USDD2 USDSB USDFI USDQ USDRW USDTON USUALUSD SUSDE SUSDS SUSDC SUSDAI SUSDO SUSDF SUSD0 USD0++ USDE++ USX USDJ HUSD UUSD USDCPLUS USDTPLUS'.toUpperCase().split(' '));
-function isStable(c){const symbol=(c.symbol||'').toUpperCase();const name=c.name||'';const id=c.id||'';return stableSymbols.has(symbol)||/stablecoin|stable coin|stable usd|stable euro|bridged usdc|bridged usdt|wrapped usdc|wrapped usdt|tether usd|usd coin|pax dollar|paypal usd|ethena usde|first digital usd|world liberty financial usd|ripple usd|staked usde|staked usds|staked usdc|staked usda|staked usd0|usdc\.e|usdt\.e|savings dai|savings usds/i.test(name)||/^(?:tether|usd-coin|dai|first-digital-usd|paypal-usd|ethena-usde|ripple-usd|usual-usd|world-liberty-financial-usd|usds|usdt0|usdg|global-dollar)(?:$|-usdt$|-usdc$|-dai$|-usde$|-usd1$|-usds$|-usdg$|-pyusd$|-fdusd$|-rlusd$)/i.test(id)}
-const $=id=>document.getElementById(id);let busy=false,timer,last=0,preferred='paprika';
-const money=n=>typeof n!=='number'||!Number.isFinite(n)?'—':n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:n<0.01?8:n<1?6:n<10?4:2});
-function rows(el,data){const frag=document.createDocumentFragment();for(const c of data){const tr=document.createElement('tr');const pct=c.price_change_percentage_24h;const vals=[c.market_cap_rank??'—',c.name,"—",typeof pct==='number'?(pct>=0?'+':'')+pct.toFixed(2)+'%':'—'];vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===1){const sp=document.createElement('span');sp.className='symbol';sp.textContent=(c.symbol||'').toUpperCase();td.append(sp)}if(i===2){td.className="livePrice";td.dataset.pair=pairFor(c);td.dataset.fallback=Number.isFinite(c.current_price)?String(c.current_price):"";fillLive(td)}if(i===3&&typeof pct==='number')td.className=pct>=0?'up':'down';tr.append(td)});frag.append(tr)}el.replaceChildren(frag)}
-async function get(url){const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),12000);try{const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!Array.isArray(d)||!d.length)throw Error('Boş veri');return d}finally{clearTimeout(timeout)}}
-function convert(c){return {name:c.name,symbol:c.symbol,market_cap_rank:c.rank,current_price:c.quotes?.USD?.price,price_change_percentage_24h:c.quotes?.USD?.percent_change_24h,last_updated:c.last_updated}}
-async function paprika(){const all=await get('https://api.coinpaprika.com/v1/tickers?quotes=USD');const ranked=all.filter(c=>c.rank>0&&Number.isFinite(c.quotes?.USD?.price)).sort((a,b)=>a.rank-b.rank);const filtered=ranked.filter(c=>!isStable(c));if(filtered.length<30)throw Error('Eksik piyasa verisi');const mine=fav.map(f=>{const c=ranked.find(c=>c.symbol.toUpperCase()===f.symbol&&f.match.test(c.name));return c?convert(c):null});return {top:filtered.slice(0,30).map(convert),mine,name:'CoinPaprika',key:'paprika'}}
-const base='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&sparkline=false';
-async function gecko(){const results=await Promise.allSettled([get(base+'&order=market_cap_desc&per_page=100&page=1'),get(base+'&ids='+fav.map(f=>f.id).join(',')+'&per_page=4')]);const ranked=results[0].status==='fulfilled'?results[0].value.filter(c=>!isStable(c)):[];const top=ranked.length>=30?ranked.slice(0,30):null;const data=results[1].status==='fulfilled'?results[1].value:[];const mine=fav.map(f=>data.find(c=>c.id===f.id)||top?.find(c=>c.id===f.id)||null);if(!top&&!mine.some(Boolean))throw Error(results.map(x=>x.status==='rejected'?x.reason.message:'').filter(Boolean).join(', '));return {top,mine,name:'CoinGecko',key:'gecko'}}
-let topSaved=null,mineSaved=fav.map(()=>null),topSource='',mineSources=fav.map(()=>''),topTime=0,mineTimes=fav.map(()=>0);
-function render(){rows($('mine'),fav.map((f,i)=>mineSaved[i]||f));if(topSaved)rows($('top'),topSaved);liveCells=[...document.querySelectorAll('.livePrice')];syncLive()}
-function apply(d){const now=Date.now();if(d.top){topSaved=d.top;topSource=d.name;topTime=now}d.mine.forEach((c,i)=>{if(c&&Number.isFinite(c.current_price)){mineSaved[i]=c;mineSources[i]=d.name;mineTimes[i]=now}});render()}
-const clock=t=>new Date(t).toLocaleTimeString('tr-TR');
-async function update(){if(busy||document.hidden)return;clearTimeout(timer);busy=true;$('refresh').disabled=true;$('status').textContent='Veriler alınıyor…'+(last?' (önceki fiyatlar ekranda)':'');let errors=[],got=false,complete=false;const order=preferred==='paprika'?[paprika,gecko]:[gecko,paprika];let receivedTop=false,receivedMine=fav.map(()=>false);for(const provider of order){try{const d=await provider();apply(d);got=true;receivedTop=receivedTop||!!d.top;d.mine.forEach((c,i)=>{if(c&&Number.isFinite(c.current_price))receivedMine[i]=true});if(receivedTop&&receivedMine.every(Boolean)){preferred=d.key;complete=true;break}}catch(e){errors.push((provider===paprika?'CoinPaprika':'CoinGecko')+': '+e.message)}}if(got){last=Date.now();let sources=[...new Set([topSource,...mineSources].filter(Boolean))].join(' / ');$('status').textContent=(complete?'Son sorgu: ':'Kısmi veri: ')+clock(last)+' · '+sources+' · '+(complete?'180 sn otomatik yenileme':'Bazı fiyatlar eski veya eksik; 180 sn sonra tekrar.');if(!complete&&errors.length)$('status').textContent+=' '+errors.join(' | ')}else{$('status').textContent='Bağlantı kurulamadı. '+errors.join(' | ')+(last?' · Ekrandaki veriler eski (son sorgu '+clock(last)+').':' · İnternet bağlantısını kontrol edin.')+' · 180 sn sonra tekrar.'}busy=false;$('refresh').disabled=false;if(!document.hidden)timer=setTimeout(update,180000)}
-// Binance live quotes: one lightweight combined socket, independent of ranking API.
-const known={BTC:/^bitcoin$/i,ETH:/^ethereum$/i,BNB:/^bnb$/i,XRP:/^(xrp|ripple)$/i,SOL:/^solana$/i,USDC:/^(usdc|usd coin)$/i,TRX:/^tron$/i,DOGE:/^dogecoin$/i,ADA:/^cardano$/i,WLD:/worldcoin|world network|^world$/i,ARKM:/^arkham$/i,AVAX:/^avalanche$/i,SUI:/^sui$/i,LINK:/^chainlink$/i,HYPE:/^hyperliquid$/i,XLM:/^stellar/i,BCH:/^bitcoin cash$/i,LTC:/^litecoin$/i,HBAR:/^hedera/i,TON:/^toncoin$/i,SHIB:/^shiba inu$/i,DOT:/^polkadot$/i,UNI:/^uniswap$/i,LEO:/^unus sed leo$/i,DAI:/^dai$/i,USDE:/^ethena usde$/i,WLFI:/^world liberty financial/i,WBTC:/^wrapped bitcoin$/i,ZEC:/^zcash$/i,XMR:/^monero$/i,CRO:/^cronos$/i,NEAR:/^near protocol$/i,TAO:/^bittensor$/i,PEPE:/^pepe$/i,APT:/^aptos$/i,AAVE:/^aave$/i,ETC:/^ethereum classic$/i,ICP:/^internet computer$/i,PAXG:/^pax gold$/i,XAUT:/^tether gold$/i,USD1:/^world liberty financial usd|^usd1$/i,ONDO:/^ondo/i,OKB:/^okb$/i,MNT:/^mantle$/i,PI:/^pi network$/i,ENA:/^ethena$/i,POL:/^polygon/i,TRUMP:/^official trump$/i,S:/^sonic$/i,RENDER:/^render(?: token)?$/i,FIL:/^filecoin$/i,ATOM:/^cosmos(?: hub)?$/i,ALGO:/^algorand$/i,ARB:/^arbitrum$/i,OP:/^optimism$/i,INJ:/^injective$/i,SEI:/^sei$/i,JUP:/^jupiter$/i,WIF:/^dogwifhat$/i,STX:/^stacks$/i,IMX:/^immutable(?: x)?$/i,KAS:/^kaspa$/i,SKY:/^sky$/i,MKR:/^maker$/i,FLR:/^flare$/i,VET:/^vechain$/i,PENGU:/^pudgy penguins$/i,FET:/^(fetch.ai|artificial superintelligence alliance)$/i,XTZ:/^tezos$/i,QNT:/^quant$/i};
-function pairFor(c){const sym=(c.symbol||'').toUpperCase();return Object.prototype.hasOwnProperty.call(known,sym)&&known[sym].test(c.name||'')?sym+'USDT':''}
-const live=new Map();let liveCells=[];let ws=null,liveKey='',retry=null,retryDelay=2000,connected=false,lastLive=0,endpoint=0;
-function fillLive(td){const v=live.get(td.dataset.pair);const valid=connected&&v&&Date.now()-v.time<20000;const fallback=td.dataset.fallback?money(Number(td.dataset.fallback))+' *':'—';const val=valid?money(v.price):fallback;if(td.textContent!==val)td.textContent=val;const tip=valid?'Binance Spot · canlı USDT':fallback==='—'?'Fiyat verisi yok':'Son piyasa sorgusu · USD · canlı değil';if(td.title!==tip)td.title=tip;td.classList.toggle('up',!!valid&&v.dir>0);td.classList.toggle('down',!!valid&&v.dir<0)}
-function paintLive(){liveCells.forEach(fillLive);const count=[...live.values()].filter(v=>Date.now()-v.time<20000).length;const el=$('liveStatus');if(connected){el.textContent=count?'● CANLI Binance · '+count+' parite · '+clock(lastLive):'Binance bağlandı · fiyat bekleniyor…';el.style.color=count?'#4ade80':'#aebdca'}else{el.textContent='○ Canlı bağlantı bekleniyor / yeniden deneniyor · * işaretli fiyatlar son piyasa verisi';el.style.color='#fbbf24'}}
-function syncLive(){const pairs=[...new Set([...fav,...(topSaved||[])].map(pairFor).filter(Boolean))].sort();const key=pairs.join('/');if(key===liveKey&&(ws||retry))return;liveKey=key;clearTimeout(retry);retry=null;const old=ws;ws=null;connected=false;lastLive=0;live.clear();if(old)old.close();retryDelay=2000;connectLive()}
-function connectLive(){retry=null;if(!liveKey||document.hidden)return;const hosts=['wss://data-stream.binance.vision','wss://stream.binance.com:443'];const streams=liveKey.toLowerCase().split('/').map(p=>p+'@miniTicker').join('/');let sock;try{sock=new WebSocket(hosts[endpoint%hosts.length]+'/stream?streams='+streams)}catch(e){scheduleLive();return}ws=sock;const timeout=setTimeout(()=>{if(ws===sock&&sock.readyState===0)sock.close()},12000);sock.onopen=()=>{clearTimeout(timeout);if(ws!==sock)return;connected=true;lastLive=Date.now();paintLive()};sock.onmessage=e=>{if(ws!==sock)return;try{const d=JSON.parse(e.data).data;const price=Number(d?.c);if(!d?.s||!Number.isFinite(price)||price<=0)return;const old=live.get(d.s);live.set(d.s,{price,time:Date.now(),dir:old?Math.sign(price-old.price):0});lastLive=Date.now();retryDelay=2000}catch(_){}};sock.onerror=()=>{if(ws===sock)sock.close()};sock.onclose=()=>{clearTimeout(timeout);if(ws!==sock)return;ws=null;connected=false;live.clear();paintLive();scheduleLive()}}
-function scheduleLive(){if(document.hidden)return;endpoint++;retry=setTimeout(connectLive,retryDelay);retryDelay=Math.min(retryDelay*2,30000)}
-let paintTimer;function startPaint(){clearInterval(paintTimer);paintTimer=setInterval(()=>{if(connected&&lastLive&&Date.now()-lastLive>45000&&ws){ws.close()}paintLive()},1000)}function resume(){if(document.hidden)return;startPaint();if(!ws&&!retry)connectLive();if(!last||Date.now()-last>=180000)update();else{clearTimeout(timer);timer=setTimeout(update,Math.max(1000,180000-(Date.now()-last)))}}document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(paintTimer);clearTimeout(timer);clearTimeout(retry);retry=null;const old=ws;ws=null;connected=false;live.clear();if(old)old.close();paintLive()}else resume()});window.addEventListener('online',resume);startPaint();
-$('refresh').onclick=()=>{if(!ws){clearTimeout(retry);retry=null;connectLive()}update()};render();update();
+    <h2>★ Benim Coinlerim</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Coin</th>
+          <th>CANLI FİYAT</th>
+          <th>24 saat</th>
+        </tr>
+      </thead>
+      <tbody id="mine"></tbody>
+    </table>
 
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+    <h2>İlk 30 · Stablecoin hariç · Piyasa değerine göre</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Coin</th>
+          <th>CANLI FİYAT</th>
+          <th>24 saat</th>
+        </tr>
+      </thead>
+      <tbody id="top"></tbody>
+    </table>
+
+    <footer>
+      Kaynak: <a id="source" href="https://coinpaprika.com/" target="_blank" rel="noopener">CoinPaprika</a> /
+      <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> ·
+      Canlı fiyat: <a href="https://www.binance.com/" target="_blank" rel="noopener">Binance Spot</a> (USDT).
+      * = son piyasa fiyatı (USD), canlı değil; işaretsiz fiyat = Binance canlı. — = veri yok. # = genel piyasa sırası. ·
+      Benim Coinlerim anlık fiyata göre büyükten küçüğe sıralanır. Reklam, grafik ve harici kütüphane yoktur.
+    </footer>
+  </main>
+
+  <script>
+    'use strict';
+
+    const fav = [
+      { id: 'worldcoin-wld', paprikaId: 'wld-worldcoin', symbol: 'WLD', name: 'Worldcoin', match: /worldcoin|world network|^world$/i },
+      { id: 'arkham', paprikaId: 'arkm-arkham', symbol: 'ARKM', name: 'Arkham', match: /arkham/i },
+      { id: 'avalanche-2', paprikaId: 'avax-avalanche', symbol: 'AVAX', name: 'Avalanche', match: /avalanche/i },
+      { id: 'sui', paprikaId: 'sui-sui', symbol: 'SUI', name: 'Sui', match: /^sui$/i }
+    ];
+
+    const stableSymbols = new Set(
+      'USDT USDC USD1 USD2 USDS USDG USDE USDD USD0 USDCV USDQ USDZ DAI USDP PYUSD TUSD FDUSD BUSD USDTB USDB USDX USDSC USDC.E USDT.E USDCET USDT0 GUSD LUSD LUSD2 FRAX FRXUSD SUSD CRVUSD GHO MIM DOLA USR RUSD RLUSD USDF USDY UST USTC EURC EURS EURT EURA EURR EURI EURE EURCV EURQ EUROC EURX GBPT GBPC XSGD XIDR BRZ BRLA CADC AUDD AUDT NZDS TRYB VCHF VEUR ZUSD JPYC JPYZ JPYT CUSD CEUR CREAL CGBP BOLD AUSD USDA USDAI USN USDO USDU USDM USDH USDSO USDR USDL USDD2 USDSB USDFI USDRW USDTON USUALUSD SUSDE SUSDS SUSDC SUSDAI SUSDO SUSDF SUSD0 USD0++ USDE++ USX USDJ HUSD UUSD USDCPLUS USDTPLUS BFUSD'
+        .toUpperCase()
+        .split(' ')
+    );
+
+    function isStable(c) {
+      const symbol = (c.symbol || '').toUpperCase();
+      const name = c.name || '';
+      const id = c.id || '';
+      return (
+        stableSymbols.has(symbol) ||
+        /stablecoin|stable coin|stable usd|stable euro|bridged usdc|bridged usdt|wrapped usdc|wrapped usdt|tether usd|usd coin|pax dollar|paypal usd|ethena usde|first digital usd|world liberty financial usd|ripple usd|staked usde|staked usds|staked usdc|staked usda|staked usd0|usdc\.e|usdt\.e|savings dai|savings usds|^usd1$/i.test(name) ||
+        /^(?:tether|usd-coin|dai|first-digital-usd|paypal-usd|ethena-usde|ripple-usd|usual-usd|world-liberty-financial-usd|usds|usdt0|usdg|usd1|global-dollar)(?:$|-usdt$|-usdc$|-dai$|-usde$|-usd1$|-usds$|-usdg$|-pyusd$|-fdusd$|-rlusd$)/i.test(id)
+      );
+    }
+
+    const $ = id => document.getElementById(id);
+    const clock = t => new Date(t).toLocaleTimeString('tr-TR');
+    const money = n =>
+      typeof n !== 'number' || !Number.isFinite(n)
+        ? '—'
+        : n.toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: n < 0.01 ? 8 : n < 1 ? 6 : n < 10 ? 4 : 2
+          });
+
+    const known = {
+      BTC: /^bitcoin$/i,
+      ETH: /^ethereum$/i,
+      BNB: /^bnb$/i,
+      XRP: /^(xrp|ripple)$/i,
+      SOL: /^solana$/i,
+      TRX: /^tron$/i,
+      DOGE: /^dogecoin$/i,
+      ADA: /^cardano$/i,
+      WLD: /worldcoin|world network|^world$/i,
+      ARKM: /^arkham$/i,
+      AVAX: /^avalanche$/i,
+      SUI: /^sui$/i,
+      LINK: /^chainlink$/i,
+      HYPE: /^hyperliquid$/i,
+      XLM: /^stellar/i,
+      BCH: /^bitcoin cash$/i,
+      LTC: /^litecoin$/i,
+      HBAR: /^hedera/i,
+      TON: /^toncoin$/i,
+      SHIB: /^shiba inu$/i,
+      DOT: /^polkadot$/i,
+      UNI: /^uniswap$/i,
+      LEO: /^(unus sed leo|leo token)$/i,
+      WLFI: /^world liberty financial/i,
+      WBTC: /^wrapped bitcoin$/i,
+      WBETH: /^wrapped beacon eth$/i,
+      ZEC: /^zcash$/i,
+      XMR: /^monero$/i,
+      CRO: /^cronos$/i,
+      NEAR: /^near protocol$/i,
+      TAO: /^bittensor$/i,
+      PEPE: /^pepe$/i,
+      APT: /^aptos$/i,
+      AAVE: /^aave$/i,
+      ETC: /^ethereum classic$/i,
+      ICP: /^internet computer$/i,
+      PAXG: /^pax gold$/i,
+      XAUT: /^tether gold$/i,
+      ONDO: /^ondo/i,
+      OKB: /^okb$/i,
+      MNT: /^mantle$/i,
+      PI: /^pi network$/i,
+      ENA: /^ethena$/i,
+      POL: /^polygon$/i,
+      TRUMP: /^official trump$/i,
+      S: /^sonic$/i,
+      RENDER: /^render(?: token)?$/i,
+      FIL: /^filecoin$/i,
+      ATOM: /^cosmos(?: hub)?$/i,
+      ALGO: /^algorand$/i,
+      ARB: /^arbitrum$/i,
+      OP: /^optimism$/i,
+      INJ: /^injective$/i,
+      SEI: /^sei$/i,
+      JUP: /^jupiter$/i,
+      WIF: /^dogwifhat$/i,
+      STX: /^stacks$/i,
+      IMX: /^immutable(?: x)?$/i,
+      KAS: /^kaspa$/i,
+      SKY: /^sky$/i,
+      MKR: /^maker$/i,
+      FLR: /^flare$/i,
+      VET: /^vechain$/i,
+      PENGU: /^pudgy penguins$/i,
+      FET: /^(fetch\.ai|artificial superintelligence alliance)$/i,
+      XTZ: /^tezos$/i,
+      QNT: /^quant$/i,
+      CAKE: /^pancakeswap$/i,
+      BONK: /^bonk$/i,
+      FLOKI: /^floki/i,
+      CRV: /^curve dao/i,
+      LDO: /^lido dao$/i,
+      GRT: /^the graph$/i,
+      SAND: /^the sandbox$/i,
+      MANA: /^decentraland$/i,
+      VIRTUAL: /^virtuals protocol$/i
+    };
+
+    function pairFor(c) {
+      const sym = (c.symbol || '').toUpperCase();
+      return Object.prototype.hasOwnProperty.call(known, sym) && known[sym].test(c.name || '') ? sym + 'USDT' : '';
+    }
+
+    let busy = false;
+    let timer = null;
+    let last = 0;
+    let preferred = 'paprika';
+
+    let topSaved = null;
+    let mineSaved = fav.map(() => null);
+    let topSource = '';
+    let mineSources = fav.map(() => '');
+
+    const live = new Map();
+    let liveRows = [];
+    let ws = null;
+    let liveKey = '';
+    let retry = null;
+    let retryDelay = 2000;
+    let connected = false;
+    let lastLive = 0;
+    let endpoint = 0;
+    let liveDirty = false;
+
+    function effectivePrice(c) {
+      const pair = pairFor(c);
+      const v = pair ? live.get(pair) : null;
+      if (connected && v) return v.price;
+      return typeof c.current_price === 'number' && Number.isFinite(c.current_price) ? c.current_price : -1;
+    }
+
+    function rowPrice(tr) {
+      const pair = tr.dataset.pair;
+      const v = pair ? live.get(pair) : null;
+      if (connected && v) return v.price;
+      const fb = Number(tr.dataset.fallback);
+      return Number.isFinite(fb) && tr.dataset.fallback !== '' ? fb : -1;
+    }
+
+    function sortMineRows() {
+      const tbody = $('mine');
+      const trs = [...tbody.children];
+      if (trs.length < 2) return;
+      const sorted = [...trs].sort((a, b) => rowPrice(b) - rowPrice(a));
+      let changed = false;
+      for (let i = 0; i < trs.length; i++) {
+        if (trs[i] !== sorted[i]) {
+          changed = true;
+          break;
+        }
+      }
+      if (!changed) return;
+      const frag = document.createDocumentFragment();
+      for (const tr of sorted) frag.appendChild(tr);
+      tbody.appendChild(frag);
+    }
+
+    function fillRow(tr) {
+      const pair = tr.dataset.pair;
+      const priceTd = tr.children[2];
+      const pctTd = tr.children[3];
+      const v = pair ? live.get(pair) : null;
+      const valid = connected && !!v;
+      const fallback = tr.dataset.fallback ? money(Number(tr.dataset.fallback)) + ' *' : '—';
+      const val = valid ? money(v.price) : fallback;
+
+      if (priceTd.textContent !== val) priceTd.textContent = val;
+      const tip = valid
+        ? 'Binance Spot · canlı USDT'
+        : fallback === '—'
+          ? 'Fiyat verisi yok'
+          : 'Son piyasa sorgusu · USD · canlı değil';
+      if (priceTd.title !== tip) priceTd.title = tip;
+      priceTd.classList.toggle('up', !!(valid && v.dir > 0));
+      priceTd.classList.toggle('down', !!(valid && v.dir < 0));
+
+      const pct = valid && typeof v.pct === 'number' && Number.isFinite(v.pct)
+        ? v.pct
+        : tr.dataset.fallbackPct !== ''
+          ? Number(tr.dataset.fallbackPct)
+          : NaN;
+
+      const pctText = Number.isFinite(pct) ? (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%' : '—';
+      if (pctTd.textContent !== pctText) pctTd.textContent = pctText;
+      pctTd.classList.toggle('up', Number.isFinite(pct) && pct >= 0);
+      pctTd.classList.toggle('down', Number.isFinite(pct) && pct < 0);
+    }
+
+    function rows(el, data) {
+      const frag = document.createDocumentFragment();
+      for (const c of data) {
+        const tr = document.createElement('tr');
+        const pair = pairFor(c);
+        const pct = c.price_change_percentage_24h;
+        tr.dataset.pair = pair;
+        tr.dataset.fallback = Number.isFinite(c.current_price) ? String(c.current_price) : '';
+        tr.dataset.fallbackPct = typeof pct === 'number' && Number.isFinite(pct) ? String(pct) : '';
+
+        const rankTd = document.createElement('td');
+        rankTd.textContent = c.market_cap_rank ?? '—';
+
+        const nameTd = document.createElement('td');
+        nameTd.textContent = c.name;
+        const sp = document.createElement('span');
+        sp.className = 'symbol';
+        sp.textContent = (c.symbol || '').toUpperCase();
+        nameTd.append(sp);
+
+        const priceTd = document.createElement('td');
+        priceTd.className = 'livePrice';
+
+        const pctTd = document.createElement('td');
+
+        tr.append(rankTd, nameTd, priceTd, pctTd);
+        fillRow(tr);
+        frag.append(tr);
+      }
+      el.replaceChildren(frag);
+    }
+
+    async function getJson(url, expectArray = true) {
+      const ctrl = new AbortController();
+      const timeout = setTimeout(() => ctrl.abort(), 12000);
+      try {
+        const r = await fetch(url, { cache: 'no-store', credentials: 'omit', signal: ctrl.signal });
+        if (!r.ok) throw Error('HTTP ' + r.status);
+        const d = await r.json();
+        if (expectArray && (!Array.isArray(d) || !d.length)) throw Error('Boş veri');
+        if (!expectArray && (!d || typeof d !== 'object')) throw Error('Boş veri');
+        return d;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function convertPaprika(c) {
+      return {
+        id: c.id,
+        name: c.name,
+        symbol: c.symbol,
+        market_cap_rank: c.rank,
+        current_price: c.quotes?.USD?.price,
+        price_change_percentage_24h: c.quotes?.USD?.percent_change_24h,
+        last_updated: c.last_updated
+      };
+    }
+
+    async function paprika() {
+      const top100 = await getJson('https://api.coinpaprika.com/v1/tickers?quotes=USD&limit=100');
+      const ranked = top100
+        .filter(c => c.rank > 0 && Number.isFinite(c.quotes?.USD?.price))
+        .sort((a, b) => a.rank - b.rank);
+      const filtered = ranked.filter(c => !isStable(c));
+      if (filtered.length < 30) throw Error('Eksik piyasa verisi');
+
+      const mine = await Promise.all(
+        fav.map(async f => {
+          const found = ranked.find(c => c.symbol.toUpperCase() === f.symbol && f.match.test(c.name));
+          if (found) return convertPaprika(found);
+          try {
+            const single = await getJson('https://api.coinpaprika.com/v1/tickers/' + encodeURIComponent(f.paprikaId) + '?quotes=USD', false);
+            return Number.isFinite(single?.quotes?.USD?.price) ? convertPaprika(single) : null;
+          } catch (_) {
+            return null;
+          }
+        })
+      );
+
+      return { top: filtered.slice(0, 30).map(convertPaprika), mine, name: 'CoinPaprika', key: 'paprika' };
+    }
+
+    const geckoBase = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&sparkline=false';
+    async function gecko() {
+      const results = await Promise.allSettled([
+        getJson(geckoBase + '&order=market_cap_desc&per_page=100&page=1'),
+        getJson(geckoBase + '&ids=' + fav.map(f => f.id).join(',') + '&per_page=4')
+      ]);
+      const ranked = results[0].status === 'fulfilled' ? results[0].value.filter(c => !isStable(c)) : [];
+      const top = ranked.length >= 30 ? ranked.slice(0, 30) : null;
+      const data = results[1].status === 'fulfilled' ? results[1].value : [];
+      const mine = fav.map(f => data.find(c => c.id === f.id) || top?.find(c => c.id === f.id) || null);
+      if (!top && !mine.some(Boolean)) {
+        throw Error(
+          results
+            .map(x => (x.status === 'rejected' ? x.reason.message : ''))
+            .filter(Boolean)
+            .join(', ')
+        );
+      }
+      return { top, mine, name: 'CoinGecko', key: 'gecko' };
+    }
+
+    function render() {
+      const mineList = fav.map((f, i) => mineSaved[i] || f).sort((a, b) => effectivePrice(b) - effectivePrice(a));
+      rows($('mine'), mineList);
+      if (topSaved) rows($('top'), topSaved);
+      liveRows = [...document.querySelectorAll('#mine tr, #top tr')];
+      syncLive();
+    }
+
+    function apply(d) {
+      if (d.top) {
+        topSaved = d.top;
+        topSource = d.name;
+      }
+      d.mine.forEach((c, i) => {
+        if (c && Number.isFinite(c.current_price)) {
+          mineSaved[i] = c;
+          mineSources[i] = d.name;
+        }
+      });
+      render();
+    }
+
+    async function update() {
+      if (busy || document.hidden) return;
+      clearTimeout(timer);
+      busy = true;
+      $('refresh').disabled = true;
+      $('status').textContent = 'Veriler alınıyor…' + (last ? ' (önceki fiyatlar ekranda)' : '');
+
+      const errors = [];
+      let got = false;
+      let complete = false;
+      const order = preferred === 'paprika' ? [paprika, gecko] : [gecko, paprika];
+      let receivedTop = false;
+      const receivedMine = fav.map(() => false);
+
+      for (const provider of order) {
+        try {
+          const d = await provider();
+          apply(d);
+          got = true;
+          receivedTop = receivedTop || !!d.top;
+          d.mine.forEach((c, i) => {
+            if (c && Number.isFinite(c.current_price)) receivedMine[i] = true;
+          });
+          if (receivedTop && receivedMine.every(Boolean)) {
+            preferred = d.key;
+            complete = true;
+            break;
+          }
+        } catch (e) {
+          errors.push((provider === paprika ? 'CoinPaprika' : 'CoinGecko') + ': ' + e.message);
+        }
+      }
+
+      if (got) {
+        last = Date.now();
+        const sources = [...new Set([topSource, ...mineSources].filter(Boolean))].join(' / ');
+        $('status').textContent =
+          (complete ? 'Son sorgu: ' : 'Kısmi veri: ') +
+          clock(last) +
+          ' · ' +
+          sources +
+          ' · ' +
+          (complete ? '180 sn otomatik yenileme' : 'Bazı fiyatlar eski veya eksik; 180 sn sonra tekrar.');
+        if (!complete && errors.length) $('status').textContent += ' ' + errors.join(' | ');
+      } else {
+        $('status').textContent =
+          'Bağlantı kurulamadı. ' +
+          errors.join(' | ') +
+          (last ? ' · Ekrandaki veriler eski (son sorgu ' + clock(last) + ').' : ' · İnternet bağlantısını kontrol edin.') +
+          ' · 180 sn sonra tekrar.';
+      }
+
+      busy = false;
+      $('refresh').disabled = false;
+      if (!document.hidden) timer = setTimeout(update, 180000);
+    }
+
+    function paintLive(force = false) {
+      if (!force && !liveDirty && connected && lastLive && Date.now() - lastLive < 18000) return;
+      liveDirty = false;
+      liveRows.forEach(fillRow);
+      sortMineRows();
+
+      const count = connected ? live.size : 0;
+      const el = $('liveStatus');
+      if (connected) {
+        el.textContent = count
+          ? '● CANLI Binance · ' + count + ' parite · ' + clock(lastLive)
+          : 'Binance bağlandı · fiyat bekleniyor…';
+        el.style.color = count ? '#4ade80' : '#aebdca';
+      } else {
+        el.textContent = '○ Canlı bağlantı bekleniyor / yeniden deneniyor · * işaretli fiyatlar son piyasa verisi';
+        el.style.color = '#fbbf24';
+      }
+    }
+
+    function syncLive() {
+      const pairs = [...new Set([...fav, ...(topSaved || [])].map(pairFor).filter(Boolean))].sort();
+      const key = pairs.join('/');
+      if (key === liveKey && (ws || retry)) return;
+      liveKey = key;
+      clearTimeout(retry);
+      retry = null;
+      const old = ws;
+      ws = null;
+      connected = false;
+      lastLive = 0;
+      live.clear();
+      if (old) old.close();
+      retryDelay = 2000;
+      connectLive();
+    }
+
+    function connectLive() {
+      retry = null;
+      if (!liveKey || document.hidden) return;
+      const hosts = ['wss://data-stream.binance.vision', 'wss://stream.binance.com:443'];
+      const streams = liveKey
+        .toLowerCase()
+        .split('/')
+        .map(p => p + '@miniTicker')
+        .join('/');
+
+      let sock;
+      try {
+        sock = new WebSocket(hosts[endpoint % hosts.length] + '/stream?streams=' + streams);
+      } catch (_) {
+        scheduleLive();
+        return;
+      }
+
+      ws = sock;
+      const timeout = setTimeout(() => {
+        if (ws === sock && sock.readyState === 0) sock.close();
+      }, 12000);
+
+      sock.onopen = () => {
+        clearTimeout(timeout);
+        if (ws !== sock) return;
+        connected = true;
+        lastLive = Date.now();
+        paintLive(true);
+      };
+
+      sock.onmessage = e => {
+        if (ws !== sock) return;
+        try {
+          const d = JSON.parse(e.data).data;
+          const price = Number(d?.c);
+          if (!d?.s || !Number.isFinite(price) || price <= 0) return;
+          const open = Number(d.o);
+          const pct = Number.isFinite(open) && open > 0 ? ((price - open) / open) * 100 : null;
+          const old = live.get(d.s);
+          const dir = old ? (price !== old.price ? Math.sign(price - old.price) : old.dir) : 0;
+          live.set(d.s, { price, pct, time: Date.now(), dir });
+          lastLive = Date.now();
+          retryDelay = 2000;
+          liveDirty = true;
+        } catch (_) {}
+      };
+
+      sock.onerror = () => {
+        if (ws === sock) sock.close();
+      };
+
+      sock.onclose = () => {
+        clearTimeout(timeout);
+        if (ws !== sock) return;
+        ws = null;
+        connected = false;
+        live.clear();
+        paintLive(true);
+        scheduleLive();
+      };
+    }
+
+    function scheduleLive() {
+      if (document.hidden) return;
+      endpoint++;
+      retry = setTimeout(connectLive, retryDelay);
+      retryDelay = Math.min(retryDelay * 2, 30000);
+    }
+
+    let paintTimer = null;
+    function startPaint() {
+      clearInterval(paintTimer);
+      paintTimer = setInterval(() => {
+        if (connected && lastLive && Date.now() - lastLive > 45000 && ws) {
+          ws.close();
+        }
+        paintLive(false);
+      }, 1000);
+    }
+
+    function pauseAll() {
+      clearInterval(paintTimer);
+      paintTimer = null;
+      clearTimeout(timer);
+      timer = null;
+      clearTimeout(retry);
+      retry = null;
+      const old = ws;
+      ws = null;
+      connected = false;
+      live.clear();
+      if (old) old.close();
+      paintLive(true);
+    }
+
+    function resume() {
+      if (document.hidden) return;
+      startPaint();
+      if (!ws && !retry) connectLive();
+      if (!last || Date.now() - last >= 180000) {
+        update();
+      } else {
+        clearTimeout(timer);
+        timer = setTimeout(update, Math.max(1000, 180000 - (Date.now() - last)));
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseAll();
+      else resume();
+    });
+    window.addEventListener('pagehide', pauseAll);
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) resume();
+    });
+    window.addEventListener('online', resume);
+
+    $('refresh').onclick = () => {
+      if (!ws) {
+        clearTimeout(retry);
+        retry = null;
+        connectLive();
+      }
+      update();
+    };
+
+    startPaint();
+    render();
+    update();
+
+    if (
+      'serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
