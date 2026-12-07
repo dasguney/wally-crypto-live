@@ -78,7 +78,7 @@
     <header>
       <div>
         <h1>WALLY <span style="color:#4ade80">CRYPTO LIVE</span></h1>
-        <small>USD / USDT · v5.1</small>
+        <small>USD / USDT · v5.2</small>
       </div>
       <button id="refresh" type="button">↻ Yenile</button>
     </header>
@@ -98,7 +98,7 @@
       <tbody id="mine"></tbody>
     </table>
 
-    <h2>İlk 30 · Stablecoin hariç · Piyasa değerine göre</h2>
+    <h2>İlk 30 · Stablecoin hariç · Canlı Binance Spot</h2>
     <table>
       <thead>
         <tr>
@@ -147,6 +147,15 @@
       );
     }
 
+    function isWrappedOrStaked(c) {
+      const symbol = (c.symbol || '').toUpperCase();
+      const name = c.name || '';
+      return (
+        /^(?:STETH|WSTETH|WBETH|WBTC|CBBTC|WEETH|WETH|RETH|CBETH|METH|OSETH|EZETH|RSETH|TBTC|FBTC|SOLVBTC|BNSOL|JITOSOL|MSOL)$/.test(symbol) ||
+        /\b(?:wrapped|staked|bridged|liquid staked|beacon eth)\b/i.test(name)
+      );
+    }
+
     const $ = id => document.getElementById(id);
     const clock = t => new Date(t).toLocaleTimeString('tr-TR');
     const money = n =>
@@ -176,17 +185,11 @@
       BCH: /^bitcoin cash$/i,
       LTC: /^litecoin$/i,
       HBAR: /^hedera/i,
-      TON: /^toncoin$/i,
       SHIB: /^shiba inu$/i,
       DOT: /^polkadot$/i,
       UNI: /^uniswap$/i,
-      LEO: /^(unus sed leo|leo token)$/i,
       WLFI: /^world liberty financial/i,
-      WBTC: /^wrapped bitcoin$/i,
-      WBETH: /^wrapped beacon eth$/i,
       ZEC: /^zcash$/i,
-      XMR: /^monero$/i,
-      CRO: /^cronos$/i,
       NEAR: /^near protocol$/i,
       TAO: /^bittensor$/i,
       PEPE: /^pepe$/i,
@@ -195,11 +198,7 @@
       ETC: /^ethereum classic$/i,
       ICP: /^internet computer$/i,
       PAXG: /^pax gold$/i,
-      XAUT: /^tether gold$/i,
       ONDO: /^ondo/i,
-      OKB: /^okb$/i,
-      MNT: /^mantle$/i,
-      PI: /^pi network$/i,
       ENA: /^ethena$/i,
       POL: /^polygon$/i,
       TRUMP: /^official trump$/i,
@@ -216,15 +215,14 @@
       WIF: /^dogwifhat$/i,
       STX: /^stacks$/i,
       IMX: /^immutable(?: x)?$/i,
-      KAS: /^kaspa$/i,
       SKY: /^sky$/i,
       MKR: /^maker$/i,
-      FLR: /^flare$/i,
       VET: /^vechain$/i,
       PENGU: /^pudgy penguins$/i,
       FET: /^(fetch\.ai|artificial superintelligence alliance)$/i,
       XTZ: /^tezos$/i,
       QNT: /^quant$/i,
+      JST: /^just$/i,
       CAKE: /^pancakeswap$/i,
       BONK: /^bonk$/i,
       FLOKI: /^floki/i,
@@ -233,12 +231,34 @@
       GRT: /^the graph$/i,
       SAND: /^the sandbox$/i,
       MANA: /^decentraland$/i,
-      VIRTUAL: /^virtuals protocol$/i
+      VIRTUAL: /^virtuals protocol$/i,
+      AXS: /^axie infinity$/i,
+      THETA: /^theta/i,
+      GALA: /^gala$/i,
+      CHZ: /^chiliz$/i,
+      ENS: /^ethereum name service$/i,
+      PYTH: /^pyth network$/i,
+      STRK: /^starknet/i,
+      TIA: /^celestia$/i,
+      RUNE: /^thorchain$/i,
+      PENDLE: /^pendle$/i,
+      CFX: /^conflux/i,
+      AR: /^arweave$/i,
+      FLOW: /^flow$/i,
+      DASH: /^dash$/i,
+      NEO: /^neo$/i,
+      IOTA: /^iota$/i,
+      COMP: /^compound$/i,
+      SNX: /^synthetix/i
     };
 
     function pairFor(c) {
       const sym = (c.symbol || '').toUpperCase();
       return Object.prototype.hasOwnProperty.call(known, sym) && known[sym].test(c.name || '') ? sym + 'USDT' : '';
+    }
+
+    function isTopCandidate(c) {
+      return !isStable(c) && !isWrappedOrStaked(c) && !!pairFor(c);
     }
 
     let busy = false;
@@ -390,7 +410,7 @@
       const ranked = top100
         .filter(c => c.rank > 0 && Number.isFinite(c.quotes?.USD?.price))
         .sort((a, b) => a.rank - b.rank);
-      const filtered = ranked.filter(c => !isStable(c));
+      const filtered = ranked.filter(isTopCandidate);
       if (filtered.length < 30) throw Error('Eksik piyasa verisi');
 
       const mine = await Promise.all(
@@ -415,7 +435,7 @@
         getJson(geckoBase + '&order=market_cap_desc&per_page=100&page=1'),
         getJson(geckoBase + '&ids=' + fav.map(f => f.id).join(',') + '&per_page=4')
       ]);
-      const ranked = results[0].status === 'fulfilled' ? results[0].value.filter(c => !isStable(c)) : [];
+      const ranked = results[0].status === 'fulfilled' ? results[0].value.filter(isTopCandidate) : [];
       const top = ranked.length >= 30 ? ranked.slice(0, 30) : null;
       const data = results[1].status === 'fulfilled' ? results[1].value : [];
       const mine = fav.map(f => data.find(c => c.id === f.id) || top?.find(c => c.id === f.id) || null);
