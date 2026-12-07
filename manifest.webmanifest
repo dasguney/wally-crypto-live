@@ -2,6 +2,7 @@
   "id": "./",
   "name": "Wally Crypto Live",
   "short_name": "Wally Crypto",
+  "description": "İlk 30 kripto para (stablecoin hariç) ve Benim Coinlerim için canlı fiyat takibi.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
