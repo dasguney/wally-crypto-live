@@ -1,0 +1,3 @@
+Wally Crypto Live v5.0
+GitHub Pages: yeni public repository oluştur. ZIP içindeki dosyaları depo köküne yükle. Settings > Pages > Deploy from a branch > main > / (root) > Save. Pages adresini Safari ile aç. Paylaş > Ana Ekrana Ekle > Web Uygulaması Olarak Aç (varsa) > Ekle.
+Canlı fiyat için internet gerekir. Ekran arka plana geçince bağlantı durur. * fiyatlar canlı olmayan son piyasa fiyatıdır.
